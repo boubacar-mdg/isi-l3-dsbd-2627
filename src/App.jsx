@@ -1,15 +1,12 @@
-import Salutation from "./components/Salutation";
+import React from "react";
+import Formulaire from "./components/Formulaire";
 
 function App() {
   return (
     <div>
-      <Salutation prenom="Amina" nom="Mbow" />
+      <Formulaire />
     </div>
   );
 }
 
 export default App;
-
-/* export default function App(){
-  return <div>APP</div>
-} */
