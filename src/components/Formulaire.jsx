@@ -1,8 +1,10 @@
 import React, { useContext, useEffect, useState } from "react";
 import { ThemeContext } from "../contexts/ThemeContext";
+import { UserContext } from "../contexts/UserContext";
 
 function Formulaire() {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const { addUser } = useContext(UserContext);
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [email, setEmail] = useState("");
@@ -13,8 +15,10 @@ function Formulaire() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    alert(nom);
-    alert(prenom);
+    addUser(prenom, nom, email);
+    setPrenom("");
+    setNom("");
+    setEmail("");
   }
 
   return (
@@ -24,6 +28,7 @@ function Formulaire() {
         placeholder="Nom"
         value={nom}
         onChange={(e) => setNom(e.target.value)}
+        on
       />
       <input
         type="text"
