@@ -1,11 +1,12 @@
 import React from "react";
 import Formulaire from "./components/Formulaire";
+import ThemeProvider from "./contexts/ThemeContext";
 
 function App() {
   return (
-    <div>
+    <ThemeProvider>
       <Formulaire />
-    </div>
+    </ThemeProvider>
   );
 }
 

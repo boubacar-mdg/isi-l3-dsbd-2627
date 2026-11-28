@@ -1,9 +1,15 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { ThemeContext } from "../contexts/ThemeContext";
 
 function Formulaire() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    console.log(theme);
+  }, []);
 
   function handleSubmit(e) {
     e.preventDefault();
