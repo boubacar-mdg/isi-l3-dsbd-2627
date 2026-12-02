@@ -1,17 +1,26 @@
 import React from "react";
-import Formulaire from "./components/Formulaire";
-import ThemeProvider from "./contexts/ThemeContext";
-import ListUtilisateur from "./components/ListUtilisateur";
-import UserProvider from "./contexts/UserContext";
+import UserProvider from "./cours/contexts/UserContext";
+import ThemeProvider from "./cours/contexts/ThemeContext";
+import Formulaire from "./cours/components/Formulaire";
+import ListUtilisateur from "./cours/components/ListUtilisateur";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Coffre from "./coffre/components/Coffre";
 
 function App() {
   return (
-    <UserProvider>
-      <ThemeProvider>
-        <Formulaire />
-        <ListUtilisateur />
-      </ThemeProvider>
-    </UserProvider>
+    <BrowserRouter>
+      <UserProvider>
+        <ThemeProvider>
+          {/* <Formulaire />
+          <ListUtilisateur /> */}
+          <Routes>
+            <Route path="/" element={<Formulaire />} />
+            <Route path="/liste" element={<ListUtilisateur />} />
+            <Route path="/coffre" element={<Coffre />} />
+          </Routes>
+        </ThemeProvider>
+      </UserProvider>
+    </BrowserRouter>
   );
 }
 

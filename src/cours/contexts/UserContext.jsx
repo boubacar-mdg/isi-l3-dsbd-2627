@@ -9,12 +9,16 @@ export default function UserProvider({ children }) {
     { prenom: "Abass", nom: "Baldé", email: "big.you@gmail.com" },
   ]);
 
+  const [keyboard, setKeyboard] = useState({});
+
   function addUser(prenom, nom, email) {
     setUsers([...users, { prenom, nom, email }]);
   }
 
   return (
-    <UserContext.Provider value={{ users, addUser }}>
+    <UserContext.Provider
+      value={{ users, addUser, setUsers, setKeyboard, keyboard }}
+    >
       {children}
     </UserContext.Provider>
   );
