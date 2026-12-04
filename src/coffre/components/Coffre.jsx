@@ -25,7 +25,7 @@ function Coffre() {
         }
 
         const data = await response.json();
-        setKeyboard(data.keys);
+        setKeyboard(data);
       } catch (error) {
         setErreur(error.message);
       } finally {
@@ -40,7 +40,7 @@ function Coffre() {
 
   return (
     <div>
-      {keyboard.keys.map((key) => {
+      {keyboard?.keys?.map((key) => {
         return <p>{key}</p>;
       })}
     </div>

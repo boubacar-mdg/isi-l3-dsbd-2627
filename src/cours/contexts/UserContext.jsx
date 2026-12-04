@@ -9,7 +9,7 @@ export default function UserProvider({ children }) {
     { prenom: "Abass", nom: "Baldé", email: "big.you@gmail.com" },
   ]);
 
-  const [keyboard, setKeyboard] = useState({});
+  const [keyboard, setKeyboard] = useState(null);
 
   function addUser(prenom, nom, email) {
     setUsers([...users, { prenom, nom, email }]);
