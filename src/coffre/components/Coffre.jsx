@@ -1,10 +1,12 @@
 import React, { useContext, useEffect, useState } from "react";
 import { UserContext } from "../../cours/contexts/UserContext";
+import KeyboardNumber from "./KeyboardNumber";
+import { KeyboardContext } from "../contexts/KeyboardContext";
 
 function Coffre() {
   const [loading, setLoading] = useState(false);
   const [erreur, setErreur] = useState("");
-  const { setKeyboard, keyboard } = useContext(UserContext);
+  const { setKeyboard, keyboard, unlockSafe } = useContext(KeyboardContext);
 
   useEffect(() => {
     const fetchKeyboard = async () => {
@@ -41,8 +43,10 @@ function Coffre() {
   return (
     <div>
       {keyboard?.keys?.map((key) => {
-        return <p>{key}</p>;
-      })}
+        return <KeyboardNumber number={key} />;
+      })}{" "}
+      <br />
+      <button onClick={() => unlockSafe()}>Valider</button>
     </div>
   );
 }
